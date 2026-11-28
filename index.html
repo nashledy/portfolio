@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080a" />
+
+    <!--
+      Set the theme before first paint so there is no flash of the wrong one.
+      Stored choice wins; otherwise follow the operating system.
+    -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('rg-theme')
+          var theme =
+            stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          document.documentElement.dataset.theme = theme
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', theme === 'light' ? '#eceef1' : '#07080a')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+
+    <title>Richard Garlik — Aerospace Engineering Student</title>
+    <meta
+      name="description"
+      content="Richard Garlik — aerospace engineering student at the University of Illinois Urbana-Champaign, on exchange at HKUST. Rocketry hardware, software and web projects, experience and contact details."
+    />
+
+    <!-- TODO: replace this domain with your own once the site is deployed. -->
+    <link rel="canonical" href="https://richardgarlik.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Richard Garlik" />
+    <meta property="og:title" content="Richard Garlik — Aerospace Engineering Student" />
+    <meta
+      property="og:description"
+      content="Projects, experience and everything I've built — in one place."
+    />
+    <meta property="og:url" content="https://richardgarlik.com/" />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Richard Garlik",
+        "jobTitle": "Aerospace Engineering Student",
+        "email": "richi.garlik@gmail.com",
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
+          { "@type": "CollegeOrUniversity", "name": "Hong Kong University of Science and Technology" }
+        ],
+        "knowsLanguage": ["cs", "en", "es", "de"],
+        "sameAs": ["https://github.com/nashledy", "https://www.linkedin.com/in/richardgarlik/"]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CvYiO6gV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CTRXGnSI.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
